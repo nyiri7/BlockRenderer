@@ -1,6 +1,6 @@
 # Rendering
 
-How BlockRenderer turns a block or item into an image. All of this lives in `common`.
+How BlockRenderer turns a block or item into an image. All of this lives in the shared `render` and `export` packages, which live on the `shared` branch.
 
 ## Approach
 
@@ -29,7 +29,7 @@ Rendering reuses Minecraft's own item renderer (`ItemRenderer` / `GuiGraphics.re
 
 | Case | Note |
 |---|---|
-| Block-entity renderers (chests, beds, signs) | Rendered through the item's BEWLR; check both loaders |
+| Block-entity renderers (chests, beds, signs) | Rendered through the item's BEWLR; check on both loaders |
 | Animated textures | Render captures the current frame only |
 | Tinted items (grass, potions, leather) | Tint comes from item color providers; needs a valid stack |
 | Enchantment glint | Disable or make configurable |

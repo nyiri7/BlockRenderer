@@ -15,6 +15,6 @@ Things that differ between Fabric and NeoForge and where each lives.
 
 ## Rule of thumb
 
-If code needs anything from the right-hand columns, it belongs in the loader module. Expose what common code needs through a `platform` interface (see [architecture.md](architecture.md)).
+Everything in the table above belongs in the `platform/` package on the `fabric` or `neoforge` branch. Code on `shared` reaches it through the `Platform` interface (see [architecture.md](architecture.md#shared-code-vs-platform-code)).
 
-Shared mixins go in `common/src/main/resources/blockrenderer.mixins.json` and are registered by both loaders.
+Mixins go in `src/main/resources/blockrenderer.mixins.json`. Mixins that only target vanilla classes live on `shared`; each loader branch registers the file in `fabric.mod.json` or `neoforge.mods.toml`. Loader-specific mixins go in a separate mixin config on that loader branch.

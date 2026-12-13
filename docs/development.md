@@ -8,36 +8,49 @@
 
 ## Setup
 
+Shared code is on `shared`; each loader's buildable project is on `fabric` or `neoforge`. Using one worktree per branch avoids constant branch switching:
+
 ```powershell
-git clone <repo-url>
-cd BlockRenderer
-./gradlew build
+git clone <repo-url> BlockRenderer-shared
+cd BlockRenderer-shared
+git checkout shared
+git worktree add ../BlockRenderer-fabric fabric
+git worktree add ../BlockRenderer-neoforge neoforge
 ```
 
-Open the root folder in IntelliJ as a Gradle project. Let the first import finish; it downloads and decompiles Minecraft, which takes a while.
+Open `BlockRenderer-fabric` and `BlockRenderer-neoforge` in IntelliJ as separate Gradle projects. The first import downloads and decompiles Minecraft, which takes a while. Edit shared code in `BlockRenderer-shared` (it has no build of its own).
 
-## Common Gradle tasks
+`main` only holds repository-wide files (README, license, `.gitignore`); change those there and merge `main` into `shared`.
+
+## Gradle tasks (on either loader branch)
 
 | Task | What it does |
 |---|---|
-| `./gradlew build` | Builds jars for all loaders |
-| `./gradlew :fabric:runClient` | Starts a Fabric dev client |
-| `./gradlew :neoforge:runClient` | Starts a NeoForge dev client |
+| `./gradlew build` | Builds the mod jar |
+| `./gradlew runClient` | Starts a dev client for this branch's loader |
 | `./gradlew clean` | Removes build output |
 
-Built jars end up in `fabric/build/libs/` and `neoforge/build/libs/`.
+The built jar ends up in `build/libs/`.
 
 ## Versions
 
-All versions live in `gradle.properties` (Minecraft, Fabric Loader, Fabric API, NeoForge, mod version). Change them there, never in individual build files.
+Versions (Minecraft, loader, Fabric API or NeoForge, mod version) live in each branch's `gradle.properties`. Keep the Minecraft version and mod version the same on both branches.
 
 ## Mappings
 
-The project uses **official Mojang mappings** in all modules so common code compiles the same way for both loaders.
+Both loader branches use **official Mojang mappings**, so the code from `shared` compiles the same way on each.
+
+## Changing shared code
+
+1. Commit the change on `shared` and push it.
+2. On `fabric`: `git merge shared`, build and test.
+3. On `neoforge`: `git merge shared`, build and test.
+
+Never edit shared files on a loader branch, and never merge a loader branch back into `shared`. Details are in [architecture.md](architecture.md#making-changes).
 
 ## Testing changes
 
-Always test a change on **both** loaders before merging. Rendering bugs often show up on only one (different render pipelines, mixins or mod interactions).
+Test every shared change on **both** loader branches after merging it. Rendering bugs often show up on only one loader (different render pipelines, mixins or mod interactions).
 
 Checklist:
 - Render a plain block (e.g. stone), a transparent block (glass), a block with a block-entity renderer (chest), a 2D item (stick) and a tinted item (leather armor, grass).
