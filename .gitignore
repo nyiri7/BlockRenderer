@@ -1,0 +1,47 @@
+# Gradle
+.gradle/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Minecraft dev runs
+run/
+runs/
+**/run/
+**/runs/
+logs/
+
+# Loom / NeoGradle / ModDevGradle caches
+.architectury-transformer/
+**/.architectury-transformer/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+**/out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+**/bin/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Misc
+*.log
+*.class
+hs_err_pid*
+
+# Local Claude Code settings
+.claude/settings.local.json
