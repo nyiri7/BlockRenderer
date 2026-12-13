@@ -2,6 +2,22 @@
 
 How BlockRenderer turns a block or item into an image. All of this lives in the shared `render` and `export` packages, which live on the `shared` branch.
 
+## Current target: in-world rendering filter
+
+In game, the world renders **only iron ore**. Every other block is fully transparent (not drawn at all).
+
+- **Shown:** `minecraft:iron_ore` blocks, with their normal model and texture, wherever they are in the loaded world.
+- **Hidden:** every other block state. It produces no faces, so you can see through it to any iron ore behind it.
+- **Only rendering changes:** hidden blocks still exist. Collision, block updates and world data are unchanged, and nothing is sent to the server.
+
+Done when, in a normal world, only iron ore blocks are visible through the terrain, and this works on both Fabric and NeoForge.
+
+Open questions (TBD):
+- Does `minecraft:deepslate_iron_ore` count as iron ore?
+- Are entities, the player's hand, the sky, clouds and particles also hidden, or only blocks?
+- Is the filter always on, or toggled with a keybind?
+- Is iron ore lit as normal, or full-bright so it's visible in dark caves?
+
 ## Approach
 
 Rendering reuses Minecraft's own item renderer (`ItemRenderer` / `GuiGraphics.renderItem`) so that custom models, block-entity renderers and tinting from other mods are handled automatically.
