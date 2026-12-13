@@ -14,8 +14,8 @@ The `origin` remote has four branches:
 
 | Branch | Based on | Contents |
 |---|---|---|
-| `main` | — | Repository-wide files only (e.g. `README.md`, `LICENSE`, `.gitignore`). No source code and no jar files. |
-| `shared` | `main` | Loader-independent code, `docs/` and this `CLAUDE.md`. |
+| `main` | — | Repository-wide files (e.g. `README.md`, `LICENSE`, `.gitignore`), this `CLAUDE.md` and the specs in `specs/`. No source code and no jar files. |
+| `shared` | `main` | Loader-independent code and `docs/`. |
 | `fabric` | `shared` | `shared` plus the Fabric-specific code and build. |
 | `neoforge` | `shared` | `shared` plus the NeoForge-specific code and build. |
 
@@ -33,11 +33,13 @@ main ──merge──▶ shared ──merge──▶ fabric
 
 ## What goes where
 
-- **On `shared`:** the `render/`, `export/`, `config/` and `client/` packages, the `Platform` interface in `platform/`, mixins on vanilla classes, `docs/`, `CLAUDE.md`. Code here must not import `net.fabricmc.*` or `net.neoforged.*`.
+- **On `main`:** specs (what the mod should do: goals, requirements, done criteria) in `specs/`, and this `CLAUDE.md`. Write and commit specs on `main` only, then merge `main` into `shared` and `shared` into both loader branches.
+- **On `shared`:** the `render/`, `export/`, `config/` and `client/` packages, the `Platform` interface in `platform/`, mixins on vanilla classes, `docs/`. Code here must not import `net.fabricmc.*` or `net.neoforged.*`.
 - **On `fabric` / `neoforge` only:** the `Platform` implementation and entrypoint in `platform/`, the loader metadata (`fabric.mod.json` / `META-INF/neoforge.mods.toml`), access wideners/transformers, and the Gradle build (`build.gradle`, `settings.gradle`, `gradle.properties`, wrapper).
 
 ## Workflow
 
+- **Adding or changing a spec (or `CLAUDE.md`):** commit it on `main`, merge `main` into `shared`, then merge `shared` into `fabric` and into `neoforge`. Never write specs on `shared` or a loader branch.
 - **Changing shared code or docs:** commit it on `shared`, then merge `shared` into `fabric` and into `neoforge` (`git merge shared`), and build and test both.
 - **Loader-only changes:** commit directly on `fabric` or `neoforge`.
 - **Never edit shared files on a loader branch.** If a shared file needs a fix while you're on a loader branch, make the fix on `shared` and merge it in. Editing it on the loader branch makes the branches drift and causes conflicts.
@@ -61,4 +63,4 @@ main ──merge──▶ shared ──merge──▶ fabric
 
 ## Docs
 
-`docs/` and `CLAUDE.md` live on `shared`. When you change architecture, commands, platform hooks or the rendering pipeline, update the matching doc on `shared` and merge it into both loader branches. Resolve **TBD** items in the docs as decisions are made.
+`docs/` lives on `shared`; `CLAUDE.md` and `specs/` live on `main`. Docs describe how the mod works; specs describe what it should do. When you change architecture, commands, platform hooks or the rendering pipeline, update the matching doc on `shared` and merge it into both loader branches. Resolve **TBD** items in the docs as decisions are made.
